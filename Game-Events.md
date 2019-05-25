@@ -1,4 +1,3 @@
-# Game Events
 The backbone of any game is the gameloop, and all the game events that the gameloop kicks off.
 A gameloop is a while-loop which is in charge of the flow of game-logic.
 
@@ -12,7 +11,7 @@ while game.IsOpen:
 
 In Annex, the **EventQueue** singleton represents the gameloop as a priority queue. Each level in the priority queue contains a collection of events relating to that priority.
 
-## Priorities
+# Priorities
 Each game event is given a priority, which tells Annex at which point in the queue that event should be run.
 
 The event queue cycles through all the priority levels, starting with START and finishing with END, and executes the game events stored at that priority level.
@@ -37,7 +36,7 @@ You can see all the priority types in Annex.Events.PriorityTypes.cs
 Note:
 If you're referencing Annex as a project, you can even add your own priority types or re-shuffle the existing ones to have more intricate control over your game events.
 
-## Intervals
+# Intervals
 
 Each game event is also given an interval, which tells Annex how often the event should be run. The EventQueue is able to cycle through its events hundreds of times per second, but you usually don't want your game events to run hundreds of times per second.
 
@@ -61,7 +60,7 @@ events.AddEvent(priority, PassiveHeal, interval, delay);
 
 This way, even though the event queue is probing the event hundreds of times per second to see if it should run, the event will only run once every five seconds.
 
-## Delay
+# Delay
 Sometimes when you create an event, you don't want it to run right away. The delay value specifies how long you want to wait before the event queue will start running your game event.
 
 For example, if you want your passive healing function to run but only 10 seconds from now, specify a delay of 10000 (10000 milliseconds == 10 seconds).
@@ -88,7 +87,7 @@ public enum ControlEvent
 
 **REMOVE** tells the event queue to remove the event from the queue.
 
-## Creating game events
+# Creating game events
 
 Adding game events is simple.
 
