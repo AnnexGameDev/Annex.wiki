@@ -16,7 +16,7 @@ Each game event is given a priority, which tells Annex at which point in the que
 
 The event queue cycles through all the priority levels, starting with START and finishing with END, and executes the game events stored at that priority level.
 
-![Event Queue](https://i.imgur.com/wJ5BeQh.png)
+![Event Queue](https://i.imgur.com/LrPPPZa.png)
 
 You can see all the priority types in Annex.Events.PriorityTypes.cs
 
@@ -24,6 +24,7 @@ You can see all the priority types in Annex.Events.PriorityTypes.cs
     public enum PriorityType
     {
         START,
+        LOGIC,
         ANIMATION,
         INPUT,
         CAMERA,
@@ -55,6 +56,7 @@ In this case, you should set the interval value to 5000 (5000 milliseconds == 5 
 var gameEvent = PassiveHeal;
 int interval = 5000;
 int delay = 0;
+var priority = PriorityType.LOGIC;
 events.AddEvent(priority, PassiveHeal, interval, delay);
 ```
 
@@ -69,6 +71,7 @@ For example, if you want your passive healing function to run but only 10 second
 var gameEvent = PassiveHeal;
 int interval = 5000;
 int delay = 0;
+var priority = PriorityType.LOGIC;
 events.AddEvent(priority, gameEvent, interval, delay);
 ```
 
@@ -94,7 +97,7 @@ Adding game events is simple.
 ``` CSharp
     ...
     var events = Singleton.Get<EventQueue>();
-    var priority = PriorityType.GRAPHICS;
+    var priority = PriorityType.LOGIC;
     int interval = 16;
     int delay = 0;
     var eventFunction = GameEvent;
@@ -109,7 +112,7 @@ but this form of event creation can be quite verbose. While not required, it wou
 
 ``` CSharp
 var events = Singleton.Get<EventQueue>();
-events.AddEvent(PriorityType.GRAPHICS, () => { 
+events.AddEvent(PriorityType.LOGIC, () => { 
     return ControlEvent.NONE;
 }, 16, 0);
 ```
