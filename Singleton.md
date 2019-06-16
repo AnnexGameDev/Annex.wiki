@@ -20,7 +20,6 @@ using Annex;
 
 public class Foo : Singleton
 {
-    // Define a static constructor which creates the singleton.
     static Foo() {
         Create<Foo>();
     }
