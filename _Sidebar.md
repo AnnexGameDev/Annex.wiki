@@ -1,7 +1,7 @@
 ### Getting Started
 1. [Home](https://github.com/MatthewChrobak/Annex/wiki/)
 2. [Setting Up](https://github.com/MatthewChrobak/Annex/wiki/Setting-Up)
-### Making the sample project (development walkthrough)
+### Making the sample project (tutorial)
 1. 
 ### Module Overview
 1. [Data](https://github.com/MatthewChrobak/Annex/wiki/Data)
