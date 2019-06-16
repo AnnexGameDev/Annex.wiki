@@ -4,8 +4,9 @@
 ### Making the sample project (tutorial)
 1. 
 ### Module Overview
-1. [Data](https://github.com/MatthewChrobak/Annex/wiki/Data)
-2. [Events](https://github.com/MatthewChrobak/Annex/wiki/Events)
-3. [Graphics](https://github.com/MatthewChrobak/Annex/wiki/Graphics)
-4. [Scenes](https://github.com/MatthewChrobak/Annex/wiki/Scenes)
-5. [Singleton](https://github.com/MatthewChrobak/Annex/wiki/Singleton)
+1. [Audio](https://github.com/MatthewChrobak/Annex/wiki/Audio)
+2. [Data](https://github.com/MatthewChrobak/Annex/wiki/Data)
+3. [Events](https://github.com/MatthewChrobak/Annex/wiki/Events)
+4. [Graphics](https://github.com/MatthewChrobak/Annex/wiki/Graphics)
+5. [Scenes](https://github.com/MatthewChrobak/Annex/wiki/Scenes)
+6. [Singleton](https://github.com/MatthewChrobak/Annex/wiki/Singleton)
