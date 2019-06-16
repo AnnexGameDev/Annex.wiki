@@ -8,7 +8,7 @@ var events = GameEvents.Singleton;
 The singletons already set up by Annex are
 * Log
 * GameEvents
-* UI
+* Scenes
 * GameWindow
 * AudioManager
 
