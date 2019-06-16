@@ -1,4 +1,3 @@
-# Singleton
 The Annex framework operates largely on the singleton pattern. A lot of the background systems needed for your game to run exist as singleton instances which you can retrieve at any point in your code. Classes that are singleton instances should define a static accessor to the instance.
 
 ``` CSharp
