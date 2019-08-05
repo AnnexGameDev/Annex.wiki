@@ -135,3 +135,28 @@ public class ExampleScene : Scene
 ```
 
 # Camera
+
+As mentioned before, you can retrieve the camera from the graphics context.
+
+``` CSharp
+var camera = GameWindow.Singleton.Context.GetCamera();
+```
+
+The camera object supports various manipulations.
+
+``` CSharp
+// Should respect the resolution ratio. 
+// After resizing, the camera re-centers based on the current location.
+camera.Resize(GameWindow.RESOLUTION_WIDTH / 2, GameWindow.RESOLUTION_HEIGHT / 2);
+
+// Moves the camera to the specified centerpoint location.
+camera.SetPosition(0, 0);
+
+// Given an Entity object, the camera will move based on the entity's location.
+camera.Follow(player);
+
+// Zoom in and out by a specified delta 
+// (currentZoom = currentZoom +- delta)
+camera.ZoomIn(0.1f);
+camera.ZoomOut(0.1f);
+```
