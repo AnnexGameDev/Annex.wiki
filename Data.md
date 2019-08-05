@@ -36,7 +36,7 @@ public static void Main() {
     var player1 = new Player();
     var player2 = new Player();
 
-    player1.Name = new String("Bob");
+    player1.Name = "Bob";
     player2.Name = player1.Name;
     player1.Name.Set("Alice");
 
