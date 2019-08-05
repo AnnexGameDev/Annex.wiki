@@ -69,6 +69,7 @@ public class Player : IDrawableObject
         surfaceContext.Draw(this._sprite);
     }
 }
+```
 
 With a shared vector, however, things get a lot simpler.
 
