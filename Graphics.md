@@ -1,0 +1,108 @@
+# Game Window
+Before talking about game graphics, it's important to understand its containing element which is the game window. The game window can be accessed through its singleton.
+
+``` CSharp
+var window = GameWindow.Singleton;
+```
+
+The game window contains an object which is the context to perform graphical operations (graphics context). 
+
+``` CSharp
+var graphicsContext = window.Context;
+```
+
+## Utility Functions
+You can use the graphics context to check the current state of keyboard/mouse keys.
+
+``` CSharp
+if (graphicsContext.IsKeyDown(KeyboardKey.BackSlash)) { ... }
+if (graphcisContext.IsMouseButtonDown(MouseButton.Left)) { ... }
+```
+
+You can also use the graphics context to retrieve the game camera. We'll talk about camera controls later.
+
+``` CSharp
+var camera = graphicsContext.GetCamera();
+```
+
+# Rendering Process
+Rendering any text or images is done through the Draw function, which is a part of the graphics context.
+Its parameters are a _TextContext_ or _SurfaceContext_. Both of which are intermediate objects that contain information about **what** needs to be rendered, and **how**.
+
+``` CSharp
+context.Draw(ctx);
+```
+
+But you shouldn't call this function just _anywhere_ in your code. There's a certain process behind rendering a frame of your game, and if you don't call Draw() at the right moment, it won't appear at all. For now, just be aware that it exists.
+
+## Render Order
+There is an event that gets generated in the Graphics priority which sets up the graphical context for rendering, and then passes the context to the current scene. The scene then calls its own DrawGameContent() function, and then renders its own UI. The DrawGameContent() function is the place where you should make all your Draw() calls.
+
+``` CSharp
+public class Foo : Scene
+{
+    public override void DrawGameContent(IDrawableContext surfaceContext) {
+        // surfaceContext.Draw(ctx);
+    }
+}
+```
+
+## Text / Surface Contexts
+As mentioned before, a text or surface context is an intermediate object that describe what needs to be rendered, and how. Think of it like an order form that you fill out and pass to specify what you want to draw. 
+
+### Text Context
+A text context specifies text that needs to be drawn to the screen. Not all these properties need to be specified, but you will find yourself using a few of them fairly often.
+
+``` CSharp
+var ctx = new TextContext("Text that has to be rendered.", "Font.ttf");
+
+// always absolute positioning. By default, (0, 0).
+ctx.RenderPosition = new Vector(10, 10);
+
+// By default, top left positioning is used.
+ctx.Alignment = new TextAlignment() {
+    HorizontalAlignment = HorizontalAlignment.Left,
+    VerticalAlignment = VerticalAlignment.Bottom,
+    // Top, Left, Bottom, Right are all calculated based off of RenderPosition and Size.
+    // bottom is Position.Y + Size.height
+    // Top is Position.Y
+    // Left is Position.X
+    // Right is Position.X + Size.Width
+    Size = new Vector(100, 100) 
+};
+
+// By default, 12 is used.
+ctx.FontSize = 24;
+
+// By default, white is used.
+ctx.FontColor = RGBA.Blue;
+
+// By default, 0 and white are used.
+ctx.BorderThickness = 1;
+ctx.BorderColor = RGBA.Red;
+```
+
+### Surface context
+A surface context specifies an image/surface that needs to be drawn to the screen. Not all these properties need to be specified, but you will find yourself using a few of them fairly often.
+
+``` CSharp
+var ctx = new SurfaceContext("image.png");
+
+// always absolute positioning. By default, (0, 0).
+ctx.RenderPosition = new Vector(100, 100);
+
+// How big the final render should be on screen.
+ctx.RenderSize = new Vector(100, 100);
+
+// What sub-section of the source image should be used to render.
+// This specifies a 50x100 pixel rectangle starting from (0, 10) 
+// taken from the source image.
+ctx.SourceSurfaceRect = new IntRect(0, 10, 50, 100);
+
+// Apply a color tint to your render.
+ctx.RenderColor = RGBA.Red;
+
+// Rotate 180 degrees relative to the top left of the render position.
+ctx.Rotation = 180;
+ctx.RelativeRotationOrigin = new Vector(0, 0);
+```
