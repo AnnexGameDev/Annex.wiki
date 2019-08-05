@@ -63,42 +63,16 @@ public class Player : IDrawableObject
     }
 
     public void Draw(IDrawableContext surfaceContext) {
-        // Each time we draw the player, we need to manually update the position of
-        // where we render the sprite, otherwise the player will not appear to move.
+        // Without shared vectors, we need to manually update the position of the 
+        // player each time we render the sprite. Otherwise, the sprite
+        // will not appear to move.
+        // Since Annex uses shared vectors, the line below can be removed.
         this._sprite.Position = this.Position;
+
         surfaceContext.Draw(this._sprite);
     }
 }
 ```
-
-With a shared vector, however, things get a lot simpler.
-
-``` CSharp
-using Annex.Data.Shared;
-
-// Still not valid Annex code.
-public class Player : IDrawableObject
-{
-    private readonly SurfaceContext _sprite;
-
-    // Put the player at 0,0
-    public Vector Position = new Vector(0, 0);
-
-    public Player() {
-        this._sprite = new SurfaceContext("sprite.png") {
-            RenderSize = new Vector(100, 100),
-            RenderPosition = this.Position
-        };
-    }
-
-    public void Draw(IDrawableContext surfaceContext) {
-        // With a shared vector, we no longer need to manually update the position here.
-        surfaceContext.Draw(this._sprite);
-    }
-}
-```
-
-If that hasn't fully convinced you to use these shared vector types, I encourage you to use them anyways. Once you realize you need them, you'll be glad that you have been using them.
 
 ## String
 Defines a string that can be shared across objects.
