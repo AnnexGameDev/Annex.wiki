@@ -1,4 +1,4 @@
-Audio is an important component of any game. You can interact with Annex's audio module by using the Audio Manager singleton. 
+You can interact with Annex's audio module by using the Audio Manager singleton. 
 
 ``` CSharp
 var audio = AudioManager.Singleton;
