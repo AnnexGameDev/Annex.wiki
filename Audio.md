@@ -4,6 +4,12 @@ You can interact with Annex's audio module by using the Audio Manager singleton.
 var audio = AudioManager.Singleton;
 ```
 
+_**When working on a debug build**, replace and store audio files in the **Resources/Audio/ folder located in your solution folder** (same place as the .sln file) before running your application. Files located in the Resources/ folder will be copied to the location of the game binary._
+
+_**When working on a release build**, replace and store audio files in the **Resources/Audio/ folder located in your game binary folder.**_
+
+# Music vs Sound
+
 In Annex, there are two types of audio that you can play: music, and sound. 
 
 * **Music**: Larger in size, played for longer periods of time. Audio is buffered.
