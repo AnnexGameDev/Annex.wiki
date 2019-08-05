@@ -47,11 +47,11 @@ public class Foo : Scene
 }
 ```
 
-## Text / Surface Contexts
+# Text / Surface Contexts
 As mentioned before, a text or surface context is an intermediate object that describe what needs to be rendered, and how. Think of it like an order form that you fill out and pass to specify what you want to draw. 
 
-### Text Context
-A text context specifies text that needs to be drawn to the screen. Not all these properties need to be specified, but you will find yourself using a few of them fairly often.
+## Text Context
+A text context specifies text that needs to be drawn to the screen. Not all these properties need to be specified, but you will find yourself using a few of them fairly often. Keep in mind that font files should be stored in the appropriate Resource/Fonts/ folder as .ttf files.
 
 ``` CSharp
 var ctx = new TextContext("Text that has to be rendered.", "Font.ttf");
@@ -82,8 +82,8 @@ ctx.BorderThickness = 1;
 ctx.BorderColor = RGBA.Red;
 ```
 
-### Surface context
-A surface context specifies an image/surface that needs to be drawn to the screen. Not all these properties need to be specified, but you will find yourself using a few of them fairly often.
+## Surface context
+A surface context specifies an image/surface that needs to be drawn to the screen. Not all these properties need to be specified, but you will find yourself using a few of them fairly often. Keep in mind that image files should be stored in the appropriate Resource/Textures/ folder as .png files.
 
 ``` CSharp
 var ctx = new SurfaceContext("image.png");
@@ -106,3 +106,32 @@ ctx.RenderColor = RGBA.Red;
 ctx.Rotation = 180;
 ctx.RelativeRotationOrigin = new Vector(0, 0);
 ```
+
+# Organizing Draw Calls
+Ideally, each entity that can be drawn will be responsible for creating its own contexts and making appropriate draw calls.
+
+``` CSharp
+public class Player : IDrawableObject
+{
+    private readonly SurfaceContext _surfaceContext;
+
+    public Player() {
+        this._surfaceContext = new SurfaceContext("Player.png");
+    }
+
+    public void Draw(IDrawableContext surfaceContext) {
+        surfaceContext.Draw(this._surfaceContext);
+    }
+}
+
+public class ExampleScene : Scene
+{
+    private Player _player = new Player();
+
+    public override void DrawGameContent(IDrawableContext surfaceContext) {
+        this._player.Draw(surfaceContext);
+    }
+}
+```
+
+# Camera
