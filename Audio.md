@@ -21,3 +21,17 @@ audio.StopAllMusic();
 audio.PlaySound("sfx.flac");
 audio.StopAllSound();
 ```
+
+You can specify two other optional parameters when playing music or sound.
+
+``` CSharp
+// whether or not the audio loops. 
+// By default, loop is set to false.
+bool loop = true; 
+
+// how loud the audio is ranging from 0 (no volume) to 100 (max volume).
+// By default, volume is set to 100.
+float volume = 100.0f; 
+
+audio.PlayMusic("music.flac", loop, volume);
+```
