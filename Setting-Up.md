@@ -5,7 +5,7 @@ All Annex related classes and code is located in the **Annex** namespace.
 You can find the latest version of Annex on the [releases](https://github.com/MatthewChrobak/Annex/releases) page.
 
 # Referencing Annex as a project
-If you're interested in more fine-grain control over Annex, you have the option of cloning the repo and adding the Annex .proj to your game's solution.
+If you're interested in more fine-grain control over Annex, you have the option of cloning the repo and building your own customized version of Annex.
 
 # Project structure
 Create a new .Net Core project and reference Annex using one of the two above methods.
