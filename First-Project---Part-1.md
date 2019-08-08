@@ -1,3 +1,4 @@
+# Creating a new game project
 To demonstrate the process behind starting a game, I've decided to write a small tutorial series on creating a very simple game. The goal is to get a character walking around on screen.
 
 We'll start off by creating a .Net Core console application. We'll add a reference to the Annex.dll assembly. You see how to do this on [Setting Up](https://github.com/MatthewChrobak/Annex/wiki/Setting-Up). 
@@ -63,14 +64,14 @@ Your game can be built under different configurations. Generally, there are two:
 
 When you build your application, there's a few places it will be built. If our solution is called GameSolution and our project is called GameProject, you can find your builds in these folders.
 
-GameSolution/GameProject/bin/Debug/
-GameSolution/GameProject/bin/Release/
+* GameSolution/GameProject/bin/Debug/
+* GameSolution/GameProject/bin/Release/
 
 The architecture target for these builds are labled as Any CPU. If you modify your build configuration to optimize for x64 or x86 architecture, you can find your builds in any of these folders.
 
-GameSolution/GameProject/bin/x86/Debug/
-GameSolution/GameProject/bin/x86/Release/
-GameSolution/GameProject/bin/x32/Debug/
-GameSolution/GameProject/bin/x32/Release/
+* GameSolution/GameProject/bin/x86/Debug/
+* GameSolution/GameProject/bin/x86/Release/
+* GameSolution/GameProject/bin/x32/Debug/
+* GameSolution/GameProject/bin/x32/Release/
 
 When your game is built in debug mode, it's assumed that you're going to be adding and modifying assets quite a bit. So when you run a game in debug mode, all the resources from the solution folder will be copied into the build folder.
