@@ -53,7 +53,7 @@ namespace SampleProject
 }
 ```
 
-The annex game object will not handle anything that is particular to your game and does not make assumptions on what flow your game should have. Does your game have settings that need to be loaded before your game starts? Does your game start on a loading screen or go straight to the main menu? Should your game verify that its resources have not been tampered with? Annex leaves all these questions up to the developer to answer and implement themselves. If there's any logic that has to be handled before your game is opened up to the user, it would be a good idea to do it right before the game.Start() statement.
+The annex game object will not handle anything that is particular to your game and does not make assumptions on what flow your game should have. Does your game have settings that need to be loaded before your game starts? Does your game start on a loading screen or go straight to the main menu? Should your game verify that its resources have not been tampered with? Annex leaves all these types of questions up to the developer to answer and implement themselves. If there's any logic that has to be handled before your game is opened up to the user, it would be a good idea to do it right before the game.Start() statement.
 
 You can build the game project by hitting ctrl + shift + b. Your project should at this point build without any issues. You can hit F5 to run it. But as of right now, you shouldn't see more than a console window and a black screen.
 
