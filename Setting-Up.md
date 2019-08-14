@@ -6,9 +6,9 @@ You can find the latest version of Annex on the [releases](https://github.com/Ma
 
 If you're interested in more fine-grain control over Annex, you have the option of cloning the repo and building your own customized version of Annex.
 
-# Project structure
+# Main
 Create a new .Net Core project and reference Annex the above method.
-In your main, instantiate a new AnnexGame object and call the Start function to let Annex take over. It is important to specify the starting scene when calling the Start function. For more information about scenes, read [here](https://github.com/MatthewChrobak/Annex/wiki/Scenes).
+In your main, instantiate a new AnnexGame object and call the Start function to let Annex start running your game. It is important to specify the starting scene when calling the Start function. For more information about scenes, read [here](https://github.com/MatthewChrobak/Annex/wiki/Scenes).
 
 ``` CSharp
 using Annex;
