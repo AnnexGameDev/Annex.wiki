@@ -42,19 +42,17 @@ SceneManager.Singleton.LoadScene<GameClosing>();
 ```
 
 ## Starting your game
-By default, Annex will load the 'EmptyScene' on startup to avoid shutting down instantly. Before your game starts, you should load one of your own defined scenes since you cannot modify the EmptyScene class.
+In order to start your game, Annex requires that you specify the initial scene to use on startup.
+
 ``` CSharp
 private static void Main() {
     var game = new AnnexGame();
-
-    SceneManager.Singleton.LoadScene<MainMenu>();
-
-    game.Start();
+    game.Start<MainMenu>();
 }
 ```
 
 ## User Input
-As mentioned before, user input is another one of the responsibilites of the scene. You can get user input by overriding the scene's input handlers.
+As mentioned before, user input is another one of the responsibilities of the scene. You can get user input by overriding the scene's input handlers.
 ``` CSharp
 using Annex.Scenes;
 using Annex.Scenes.Components;
@@ -105,7 +103,7 @@ public class EnterGameButton : Button
     public EnterGameButton() {
         this.Position.Set(100, 100);
         this.Size.Set(100, 25);
-        this.ImageSurface.Set("gui/buttons/simplebutton.png");
+        this.ImageTextureName.Set("gui/buttons/simplebutton.png");
         this.Caption.Set("Enter Game");
         this.Font.Set("Open Sans.ttf");
         this.RenderText.FontColor = RGBA.Black;
