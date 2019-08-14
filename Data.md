@@ -1,5 +1,4 @@
-# Shared
-Shared data structures are customized reference-type wrappers around primitive data types which help different objects in your game look at the same primitive data type. They function exactly as pointers, but can be more complex.
+Shared data structures are wrappers around primitive data types which help different objects in your game look at the same primitive data, even when that primitive data changes. They function exactly as pointers, but can be more complex.
 
 The goal of shared data structures is to share values across multiple objects.
 
@@ -50,26 +49,26 @@ There is a lot of use for shared data types in graphical components when attribu
 // This is not valid Annex code.
 public class Player : IDrawableObject
 {
-    private readonly SurfaceContext _sprite;
+    private readonly TextureContext _sprite;
 
     // Put the player at 0,0
     public Vector Position = new Vector(0, 0);
 
     public Player() {
-        this._sprite = new SurfaceContext("sprite.png") {
+        this._sprite = new TextureContext("sprite.png") {
             RenderSize = new Vector(100, 100),
             Position = this.Position
         };
     }
 
-    public void Draw(IDrawableContext surfaceContext) {
+    public void Draw(IDrawableContext context) {
         // Without shared vectors, we need to manually update the position of the 
         // player each time we render the sprite. Otherwise, the sprite
         // will not appear to move.
         // Since Annex uses shared vectors, the line below can be removed.
         this._sprite.Position = this.Position;
 
-        surfaceContext.Draw(this._sprite);
+        context.Draw(this._sprite);
     }
 }
 ```
@@ -104,8 +103,8 @@ public class Player : IDrawableObject
 
     // Since the PlayerName field is a shared string, the game will always render whatever
     // the player name is, even if its value has been changed at any RenderPosition.
-    public void Draw(IDrawableContext surfaceContext) {
-        surfaceContext.Draw(this._hoverName);
+    public void Draw(IDrawableContext context) {
+        context.Draw(this._hoverName);
     }
 }
 ```
