@@ -27,7 +27,7 @@ var camera = graphicsContext.GetCamera();
 
 # Rendering Process
 Rendering any text or images is done through the Draw function, which is a part of the graphics context.
-Its parameters are a _TextContext_ or _SurfaceContext_. Both of which are intermediate objects that contain information about **what** needs to be rendered, and **how**.
+Its parameters are a _TextContext_ or _TextureContext_. Both of which are intermediate objects that contain information about **what** needs to be rendered, and **how**.
 
 ``` CSharp
 context.Draw(ctx);
@@ -36,22 +36,22 @@ context.Draw(ctx);
 But you shouldn't call this function just _anywhere_ in your code. There's a certain process behind rendering a frame of your game, and if you don't call Draw() at the right moment, it won't appear at all. For now, just be aware that it exists.
 
 ## Render Order
-There is an event that gets generated in the Graphics priority which sets up the graphical context for rendering, and then passes the context to the current scene. The scene then calls its own DrawGameContent() function, and then renders its own UI. The DrawGameContent() function is the place where you should make all your Draw() calls.
+There is an event that gets generated in the Graphics priority which sets up the graphical context for rendering, and then passes the context to the current scene. The scene then calls its own DrawScene() function, and then renders its own UI. The DrawScene() function is the place where you should make all your Draw() calls.
 
 ``` CSharp
 public class Foo : Scene
 {
-    public override void DrawGameContent(IDrawableContext surfaceContext) {
-        // surfaceContext.Draw(ctx);
+    public override void DrawScene(IDrawableContext context) {
+        // context.Draw(ctx);
     }
 }
 ```
 
-# Text / Surface Contexts
-As mentioned before, a text or surface context is an intermediate object that describe what needs to be rendered, and how. Think of it like an order form that you fill out and pass to specify what you want to draw. 
+# Text / Texture Contexts
+As mentioned before, a text or texture context is an intermediate object that describe what needs to be rendered, and how. Think of it like an order form that you fill out and pass to specify what you want to draw. 
 
 ## Text Context
-A text context specifies text that needs to be drawn to the screen. Not all these properties need to be specified, but you will find yourself using a few of them fairly often. Keep in mind that font files should be stored in the appropriate Resource/Fonts/ folder as .ttf files.
+A text context specifies text that needs to be drawn to the screen. Not all these properties need to be specified, but you will find yourself using a few of them fairly often. Keep in mind that font files should be stored in the appropriate Resources/Fonts/ folder as .ttf files.
 
 ``` CSharp
 var ctx = new TextContext("Text that has to be rendered.", "Font.ttf");
@@ -82,11 +82,11 @@ ctx.BorderThickness = 1;
 ctx.BorderColor = RGBA.Red;
 ```
 
-## Surface context
-A surface context specifies an image/surface that needs to be drawn to the screen. Not all these properties need to be specified, but you will find yourself using a few of them fairly often. Keep in mind that image files should be stored in the appropriate Resource/Textures/ folder as .png files.
+## Texture context
+A texture context specifies an image that needs to be drawn to the screen. Not all these properties need to be specified, but you will find yourself using a few of them fairly often. Keep in mind that image files should be stored in the appropriate Resources/Textures/ folder as .png files.
 
 ``` CSharp
-var ctx = new SurfaceContext("image.png");
+var ctx = new TextureContext("image.png");
 
 // always absolute positioning. By default, (0, 0).
 ctx.RenderPosition = new Vector(100, 100);
@@ -113,14 +113,14 @@ Ideally, each entity that can be drawn will be responsible for creating its own 
 ``` CSharp
 public class Player : IDrawableObject
 {
-    private readonly SurfaceContext _surfaceContext;
+    private readonly TextureContext _textureContext;
 
     public Player() {
-        this._surfaceContext = new SurfaceContext("Player.png");
+        this._textureContext = new TextureContext("Player.png");
     }
 
-    public void Draw(IDrawableContext surfaceContext) {
-        surfaceContext.Draw(this._surfaceContext);
+    public void Draw(IDrawableContext context) {
+        context.Draw(this._textureContext);
     }
 }
 
@@ -128,8 +128,8 @@ public class ExampleScene : Scene
 {
     private Player _player = new Player();
 
-    public override void DrawGameContent(IDrawableContext surfaceContext) {
-        this._player.Draw(surfaceContext);
+    public override void DrawScene(IDrawableContext context) {
+        this._player.Draw(context);
     }
 }
 ```
