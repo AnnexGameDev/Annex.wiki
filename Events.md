@@ -35,11 +35,11 @@ You can see all the priority types in Annex.Events.PriorityTypes.cs
 ```
 
 Note:
-If you're referencing Annex as a project, you can even add your own priority types or re-shuffle the existing ones to have more intricate control over your game events.
+If you're building Annex yourself, you can even add your own priority types or re-order the existing ones to have more intricate control over your gameloop flow.
 
 # Intervals
 
-Each game event is also given an interval, which tells Annex how often the event should be run. The EventQueue is able to cycle through its events hundreds of times per second, but you usually don't want your game events to run hundreds of times per second.
+Each game event is given an interval, which tells Annex how often the event should be run. The EventQueue is able to cycle through its events hundreds of times per second, but you usually don't want your game events to run hundreds of times per second.
 
 Let's say you want to implement a passive healing system in your game where your player gains 10hp every five seconds. The game event function might look like this.
 
