@@ -26,6 +26,6 @@ When working on a debug build, replace and store resource files in the Resources
 
 When working on a release build, replace and store audio files in the Resources/ folder located in your game binary folder.
 
-* Audio files (.wav/.flac) should be stored in Resources/Audio/
+* Audio files (.flac) should be stored in Resources/Audio/
 * Texture files (.png) should be stored in Resources/Textures/
 * Font files (.ttf) should be stored in Resources/Fonts/
