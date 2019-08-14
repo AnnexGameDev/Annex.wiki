@@ -3,32 +3,17 @@ You can interact with Annex's audio module by using the Audio Manager singleton.
 ``` CSharp
 var audio = AudioManager.Singleton;
 ```
-
-_**When working on a debug build**, replace and store audio files in the **Resources/Audio/ folder located in your solution folder** (same place as the .sln file) before running your application. Files located in the Resources/ folder will be copied to the location of the game binary._
-
-_**When working on a release build**, replace and store audio files in the **Resources/Audio/ folder located in your game binary folder.**_
-
-# Music vs Sound
-
-In Annex, there are two types of audio that you can play: music, and sound. 
-
-* **Music**: Larger in size, played for longer periods of time. Audio is buffered.
-* **Sound**: Lightweight, short-lived. Audio is loaded fully into memory.
-
 # Playing and Stopping Audio
-To differentiate between the two, just call their respective functions for playing and stopping. Keep in mind that currently, only .flac files ares supported.
 
 ``` CSharp
-// Playing and stopping music.
-audio.PlayMusic("music.flac");
-audio.StopAllMusic();
+// Play audio
+audio.PlayBufferedAudio("music.flac");
+audio.PlayAudio("sfx.flac");
 
-// Playing and stopping sound.
-audio.PlaySound("sfx.flac");
-audio.StopAllSound();
+// Stop audio
+audio.StopAllAudio();
 ```
-
-You can specify two other optional parameters when playing music or sound.
+You can specify three other optional parameters when playing audio.
 
 ``` CSharp
 // whether or not the audio loops. 
@@ -39,5 +24,16 @@ bool loop = true;
 // By default, volume is set to 100.
 float volume = 100.0f; 
 
-audio.PlayMusic("music.flac", loop, volume);
+// some identifier to assign to the audio
+string id = "background music";
+
+audio.PlayBufferedAudio("music.flac", id, loop, volume);
+
+// you can use id to stop all audio with that id
+audio.StopById(id);
 ```
+
+# Buffered vs NonBuffered
+
+* use PlayAudio when your audio file is small in size, and is played very briefly. E.g. Sound effects
+* use PlayAudioBuffered when your audio file is large in size, and is played for long periods of time. E.g. background music.
