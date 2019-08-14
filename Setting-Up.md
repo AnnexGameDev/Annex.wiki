@@ -20,3 +20,12 @@ public class Game
     }
 }
 ```
+
+# Game Resources
+When working on a debug build, replace and store resource files in the Resources/ folder located in your solution folder (same place as the .sln file) before running your application. Files located in the Resources/ folder will be copied to the location of the game binary on startup.
+
+When working on a release build, replace and store audio files in the Resources/ folder located in your game binary folder.
+
+* Audio files (.wav) should be stored in Resources/Audio/
+* Texture files (.png) should be stored in Resources/Textures/
+* Font files (.ttf) should be stored in Resources/Fonts/
