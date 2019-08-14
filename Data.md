@@ -131,15 +131,3 @@ A type of shared vector which applies a scaling offset to a base vector.
 A type of shared vector which applies an offset to a scaling vector.
 
 > OffsetScalingVector = OffsetVector + (BaseVector * ScalingVector)
-
-# Other
-There are other data structures that could be considered shared, but shouldn't really be used as such.
-
-## Entity
-Useful for camera internals.
-
-## IntRect
-Useful for graphics internals.
-
-## RGBA
-Useful for graphics.
