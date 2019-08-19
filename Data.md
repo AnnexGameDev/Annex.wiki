@@ -1,4 +1,4 @@
-Shared data structures are wrappers around primitive data types which help different objects in your game look at the same primitive data, even when that primitive data changes. They function exactly as pointers, but can be more complex.
+Shared data structures are wrappers around primitive data types which help different objects in your game look at the same primitive data, even when that primitive data changes.
 
 The goal of shared data structures is to share values across multiple objects.
 
