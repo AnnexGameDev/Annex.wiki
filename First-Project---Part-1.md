@@ -35,10 +35,35 @@ namespace SampleProject
 }
 ```
 
-At this point, the game exists but has not yet started. To do that, we'll call the game object's Start function.
+At this point, the game exists but has not yet started. To do that, we'll need to call the game object's Start function. But in order to do that, we'll need to establish a starting scene. We'll make a new folder to store our scenes called Scenes, and we'll make another folder inside that one called Level1.
 
-```CSharp
+# Level 1
+Inside your Level1 folder, create a new class and call it Level1. This class should inherit from the Scene class found in Annex.Scenes.Components. 
+
+``` CSharp
+using Annex.Scenes.Components;
+
+namespace SampleProject.Scenes.Level1
+{
+    public class Level1 : Scene
+    {
+    }
+}
+```
+
+To make it so that this scene is loaded on startup, go to your main and just before you call game.Start(), add these lines.
+
+``` CSharp
+var scenes = SceneManager.Singleton;
+scenes.LoadScene<Level1>();
+```
+
+Your Program.cs should now be looking something like this.
+
+``` CSharp
 using Annex;
+using Annex.Scenes;
+using SampleProject.Scenes.Level1;
 
 namespace SampleProject
 {
@@ -46,32 +71,33 @@ namespace SampleProject
     {
         static void Main(string[] args) {
             var game = new AnnexGame();
-            // Any additional setup should be done here. 
-            game.Start();
+
+            game.Start<Level1>();
         }
     }
 }
 ```
 
-The annex game object will not handle anything that is particular to your game and does not make assumptions on what flow your game should have. Does your game have settings that need to be loaded before your game starts? Does your game start on a loading screen or go straight to the main menu? Should your game verify that its resources have not been tampered with? Annex leaves all these types of questions up to the developer to answer and implement themselves. If there's any logic that has to be handled before your game is opened up to the user, it would be a good idea to do it right before the game.Start() statement.
+You can build the game project by hitting ctrl + shift + b. Your project should at this point build without any issues. You can hit F5 to run it. But as of right now, you shouldn't see more than a console window and a black screen. 
 
-You can build the game project by hitting ctrl + shift + b. Your project should at this point build without any issues. You can hit F5 to run it. But as of right now, you shouldn't see more than a console window and a black screen.
+Now that we have a scene to play around with, let's make our game actually close when we hit the window's X button. Head over to your Level1 scene class and override the HandleCloseButtonPressed function. There are a lot of other methods that we can override to get different types of input, which you can see in the [scenes](https://github.com/MatthewChrobak/Annex/wiki/Scenes) summary, but for now we'll just need HandleCloseButtonPressed method.
 
-# External Resources
-Most games use external resources. Game music and textures are usually not embedded into your application but are files stored somewhere (usually) in the same folder as the game application. With Annex, we'll have all these resources (audio, textures, fonts) stored in a Resources/ folder in the same place as your solution file (.sln). Whenever you're adding new resources, or modifying old ones, always use the Resources/ folder located in your solution directory.
+To close the game, all we need to do is load the GameClosing scene. 
 
-Your game can be built under different configurations. Generally, there are two: debug, and release. Applications built in the Debug configuration (debug mode) are usually a little bit slower than the release versions. The resulting .exe file isn't optimized for speed, but makes debugging easier. When testing out your game, debug mode is fine to use. Once your game is ready to be shipped out to the public, it would be a good idea to build your game in release mode.
+``` CSharp
+using Annex.Scenes;
+using Annex.Scenes.Components;
+using Annex.Scenes.Scenes;
 
-When you build your application, there's a few places it will be built. If our solution is called GameSolution and our project is called GameProject, you can find your builds in these folders.
+namespace SampleProject.Scenes.Level1
+{
+    public class Level1 : Scene
+    {
+        public override void HandleCloseButtonPressed() {
+            SceneManager.Singleton.LoadScene<GameClosing>();
+        }
+    }
+}
+```
 
-* GameSolution/GameProject/bin/Debug/
-* GameSolution/GameProject/bin/Release/
-
-The architecture target for these builds are labled as Any CPU. If you modify your build configuration to optimize for x64 or x86 architecture, you can find your builds in any of these folders.
-
-* GameSolution/GameProject/bin/x86/Debug/
-* GameSolution/GameProject/bin/x86/Release/
-* GameSolution/GameProject/bin/x32/Debug/
-* GameSolution/GameProject/bin/x32/Release/
-
-When your game is built in debug mode, it's assumed that you're going to be adding and modifying assets quite a bit. So when you run a game in debug mode, all the resources from the solution folder will be copied into the build folder.
+Now you can build and run the game, and verify the change.
