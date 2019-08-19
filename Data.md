@@ -46,7 +46,6 @@ public static void Main() {
 There is a lot of use for shared data types in graphical components when attributes can change dynamically. For example, if you're rendering a player, where you render his sprite depends on where the player is.
 
 ``` CSharp
-// This is not valid Annex code.
 public class Player : IDrawableObject
 {
     private readonly TextureContext _sprite;
