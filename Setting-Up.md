@@ -18,10 +18,24 @@ public class Game
 }
 ```
 
-# Game Resources
-When working on a debug build, replace and store resource files in the Resources/ folder located in your solution folder (same place as the .sln file) before running your application. Files located in the Resources/ folder will be copied to the location of the game binary on startup.
+# External Resources
+Most games use external resources. Game music and textures are usually not embedded into your application but are files stored somewhere (usually) in the same folder as the game application. With Annex, we'll have all these resources (audio, textures, fonts) stored in a Resources/ folder in the same place as your solution file (.sln). Whenever you're adding new resources, or modifying old ones, use the Resources/ folder located in your solution directory.
 
-When working on a release build, replace and store audio files in the Resources/ folder located in your game binary folder.
+Your game can be built under different configurations. Generally, there are two: debug, and release. Applications built in the Debug configuration (debug mode) are usually a little bit slower than the release versions. The resulting .exe file isn't optimized for speed, but makes debugging easier. When testing out your game, debug mode is fine to use. Once your game is ready to be shipped out to the public, it would be a good idea to build your game in release mode.
+
+When you build your application, there's a few places it will be built. If our solution is called GameSolution and our project is called GameProject, you can find your builds in these folders.
+
+* GameSolution/GameProject/bin/Debug/
+* GameSolution/GameProject/bin/Release/
+
+The architecture target for these builds are labled as Any CPU. If you modify your build configuration to optimize for x64 or x86 architecture, you can find your builds in any of these folders.
+
+* GameSolution/GameProject/bin/x86/Debug/
+* GameSolution/GameProject/bin/x86/Release/
+* GameSolution/GameProject/bin/x32/Debug/
+* GameSolution/GameProject/bin/x32/Release/
+
+When your game is built in debug mode, it's assumed that you're going to be adding and modifying assets quite a bit. So when you run a game in debug mode, all the resources from the solution folder will be copied into the build folder.
 
 * Audio files (.flac) should be stored in Resources/Audio/
 * Texture files (.png) should be stored in Resources/Textures/
