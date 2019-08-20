@@ -1,10 +1,7 @@
-# Referencing Annex as a DLL
-Annex exists as a .dll file which your game project should reference.
-(Project -> Add reference -> browse)
-All Annex related classes and code is located in the **Annex** namespace.
-You can find the latest version of Annex on the [releases](https://github.com/MatthewChrobak/Annex/releases) page.
+# Installing Annex Through NuGet
+[How to install packages with NuGet](https://docs.microsoft.com/en-us/nuget/quickstart/install-and-use-a-package-in-visual-studio)
 
-If you're interested in more fine-grain control over Annex, you have the option of cloning the repo and building your own customized version of Annex.
+[Annex.Game package link](https://www.nuget.org/packages/Annex.Game/)
 
 # Main
 Create a new .Net Core project and reference Annex the above method.
