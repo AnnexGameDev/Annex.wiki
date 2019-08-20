@@ -1,7 +1,7 @@
 # Creating a new game project
-To demonstrate the process behind starting a game, I've decided to write a small tutorial series on creating a very simple game. The goal is to get a character walking around on screen.
+The purpose of this tutorial series is to demonstrate the process behind making a game with Annex. The game this series will build is a replica of the sample project that can be found [here](). I am making an assumption that you have already read through the module overview pages. 
 
-We'll start off by creating a .Net Core console application. We'll add a reference to the Annex.dll assembly. You see how to do this on [Setting Up](https://github.com/MatthewChrobak/Annex/wiki/Setting-Up). 
+We'll start off by creating a .Net Core console application, and then add Annex to our project.
 
 The auto-generated class that came with the project should look something like this.
 
@@ -19,7 +19,7 @@ namespace SampleProject
 }
 ```
 
-We'll remove the print statement and create a new AnnexGame object. This game object is responsible for instanciating necessary sub-systems, and for managing the life-cycle of your game.
+We'll remove the print statement and create a new AnnexGame object.
 
 ```CSharp
 using Annex;
