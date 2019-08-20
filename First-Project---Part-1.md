@@ -1,6 +1,6 @@
-# Creating a new game project
-The purpose of this tutorial series is to demonstrate the process behind making a game with Annex. The game this series will build is a replica of the sample project that can be found [here](). I am making an assumption that you have already read through the module overview pages. 
+The purpose of this tutorial series is to demonstrate the process behind making a game with Annex. The game this series will build is a replica of the sample project that can be found [here](). If you're lost at any point through this series, cross reference your code with the sample project. Please note that I am making an assumption that you have already read through the module overview pages. 
 
+# Creating a new game project
 We'll start off by creating a .Net Core console application, and then add Annex to our project.
 
 The auto-generated class that came with the project should look something like this.
