@@ -1,5 +1,5 @@
 # Making the Game World
-Before we get to making our character, we'll need a game world first. We'll start small and just make a grassy plain. Download the grassy plain texture [here](imgur.com), and add it to your Resources/Textures/ folder. 
+Before we get to making our character, we'll need a game world first. We'll start small and just make a grassy plain. Download the grassy plain texture [here](https://github.com/MatthewChrobak/Annex/blob/master/Source/resources/textures/plain.png), and add it to your Resources/Textures/ folder. 
 
 Let's create a new folder called Models and create a new class called GrassyPlain. This class should inherit from the IDrawableObject interface. 
 
