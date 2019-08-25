@@ -16,7 +16,7 @@ namespace SampleProject.Models
 }
 ```
 
-Just like the grassy plain, we'll make a texture context object, and pass it to the drawable context once it's time to draw. The texture that we'll use for the player is [this]() sprite. Download and add it to the Resources/Textures/ folder. 
+Just like the grassy plain, we'll make a texture context object, and pass it to the drawable context once it's time to draw. The texture that we'll use for the player is [this](https://github.com/MatthewChrobak/Annex/blob/master/Source/resources/textures/player.png) sprite. Download and add it to the Resources/Textures/ folder. 
 
 ```CSharp
 using Annex.Graphics;
@@ -104,7 +104,7 @@ namespace SampleProject.Models
 
 We'll also want to render the player's name above their head. We'll create a TextContext object in the player class, and we'll use it in a simlar way like we use the TextureContext.
 
-We'll need a .ttf font file. Download [Augusta]() and place it in Resources/Fonts/.
+We'll need a .ttf font file. Download [Augusta](https://github.com/MatthewChrobak/Annex/blob/master/Source/resources/fonts/Augusta.ttf) and place it in Resources/Fonts/.
 
 ``` CSharp
 using Annex.Data.Shared;
