@@ -125,8 +125,3 @@ A type of shared vector which applies a scale (which can also be a shared vector
 A type of shared vector which applies a scaling offset to a base vector.
 
 > ScallingOffsetVector = BaseVector + (OffsetVector * ScalingVector)
-
-## OffsetScalingVector
-A type of shared vector which applies an offset to a scaling vector.
-
-> OffsetScalingVector = OffsetVector + (BaseVector * ScalingVector)
