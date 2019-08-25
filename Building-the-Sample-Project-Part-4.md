@@ -85,8 +85,16 @@ namespace SampleProject.Models
 }
 ```
 
+# Camera
+For fun, let's have the camera follow the player around. Add this snippet to the Level1 scene constructor.
+
+``` CSharp
+var camera = GameWindow.Singleton.Context.GetCamera();
+camera.Follow(this._player.Position);
+```
+
 # Keyboard Input
-Now, let's figure out how we want to handle user input to modify the player position. Let's go to the Level1 scene class. There are two ways we can do this. 
+Now, let's figure out how we want to handle user input to modify the player position. There are two ways we can do this. 
 
 ## Approach 1: Event Handlers
 Our first option is to override a user input function in the scene.
@@ -125,6 +133,9 @@ public class Level1 : Scene
     public Level1() {
         this._grassyPlain = new GrassyPlain();
         this._player = new Player();
+
+        var camera = GameWindow.Singleton.Context.GetCamera();
+        camera.Follow(this._player.Position);
 
         this.Events.AddEvent(PriorityType.INPUT, HandlePlayerInput, 10);
     }
