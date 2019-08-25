@@ -152,8 +152,8 @@ camera.Resize(GameWindow.RESOLUTION_WIDTH / 2, GameWindow.RESOLUTION_HEIGHT / 2)
 // Moves the camera to the specified centerpoint location.
 camera.SetPosition(0, 0);
 
-// Given an Entity object, the camera will move based on the entity's location.
-camera.Follow(player);
+// Given a shared vector, the camera will follow it.
+camera.Follow(vector);
 
 // Zoom in and out by a specified delta 
 // (currentZoom = currentZoom +- delta)
