@@ -19,7 +19,7 @@ namespace SampleProject.Models
         public readonly String Name;
 
         public Player() {
-            this.Position = new Vector(0, 0);
+            this.Position = Vector.Create();
             this.Name = "Player Name";
             
             this._sprite = new TextureContext("player.png") {
@@ -61,7 +61,7 @@ namespace SampleProject.Models
         public readonly String Name;
 
         public Player() {
-            this.Position = new Vector(0, 0);
+            this.Position = Vector.Create();
             this.Name = "Player Name";
             
             this._sprite = new TextureContext("player.png") {
@@ -186,7 +186,7 @@ namespace SampleProject.Models
         public readonly String Name;
 
         public Player() {
-            this.Position = new Vector(0, 0);
+            this.Position = Vector.Create();
             this.Name = "Player Name";
             
             this._sprite = new TextureContext("player.png") {
@@ -234,7 +234,7 @@ namespace SampleProject.Models
         public readonly String Name;
 
         public Player() {
-            this.Position = new Vector(0, 0);
+            this.Position = Vector.Create();
             this.Name = "Player Name";
             
             this._sprite = new TextureContext("player.png") {
@@ -282,7 +282,7 @@ namespace SampleProject.Models
         public readonly String Name;
 
         public Player() {
-            this.Position = new Vector(0, 0);
+            this.Position = Vector.Create();
             this.Name = "Laurie";
             
             this._sprite = new TextureContext("player.png") {
