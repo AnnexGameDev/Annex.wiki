@@ -57,7 +57,7 @@ A text context specifies text that needs to be drawn to the screen. Not all thes
 var ctx = new TextContext("Text that has to be rendered.", "Font.ttf");
 
 // always absolute positioning. By default, (0, 0).
-ctx.RenderPosition = new Vector(10, 10);
+ctx.RenderPosition = Vector.Create(10, 10);
 
 // By default, top left positioning is used.
 ctx.Alignment = new TextAlignment() {
@@ -68,7 +68,7 @@ ctx.Alignment = new TextAlignment() {
     // Top is Position.Y
     // Left is Position.X
     // Right is Position.X + Size.Width
-    Size = new Vector(100, 100) 
+    Size = Vector.Create(100, 100) 
 };
 
 // By default, 12 is used.
@@ -89,10 +89,10 @@ A texture context specifies an image that needs to be drawn to the screen. Not a
 var ctx = new TextureContext("image.png");
 
 // always absolute positioning. By default, (0, 0).
-ctx.RenderPosition = new Vector(100, 100);
+ctx.RenderPosition = Vector.Create(100, 100);
 
 // How big the final render should be on screen.
-ctx.RenderSize = new Vector(100, 100);
+ctx.RenderSize = Vector.Create(100, 100);
 
 // What sub-section of the source image should be used to render.
 // This specifies a 50x100 pixel rectangle starting from (0, 10) 
@@ -104,7 +104,7 @@ ctx.RenderColor = RGBA.Red;
 
 // Rotate 180 degrees relative to the top left of the render position.
 ctx.Rotation = 180;
-ctx.RelativeRotationOrigin = new Vector(0, 0);
+ctx.RelativeRotationOrigin = Vector.Create(0, 0);
 ```
 
 # Organizing Draw Calls
