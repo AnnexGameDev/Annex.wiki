@@ -55,7 +55,7 @@ public class Player : IDrawableObject
 
     public Player() {
         this._sprite = new TextureContext("sprite.png") {
-            RenderSize = new Vector(100, 100),
+            RenderSize = Vector.Create(100, 100),
             Position = this.Position
         };
     }
@@ -89,7 +89,7 @@ public class Player : IDrawableObject
     private readonly TextContext _hoverName;
 
     public Player() {
-        this.Position = new Vector(0, 0);
+        this.Position = Vector.Create(0, 0);
         this.PlayerName = new String("Alex");
         this.PlayerNameFont = new String("Open Sans.ttf");
 
@@ -108,8 +108,14 @@ public class Player : IDrawableObject
 }
 ```
 
+## Int
+A wrapper around an int value.
+
+## Float
+A wrapper around a float value.
+
 ## Vector
-Defines a two-dimentional vector that can be shared across objects.
+Defines a two-dimentional vector that can be shared across objects. Vectors must be created using the static Create method.
 
 ## OffsetVector
 A type of shared vector which applies an offset (which can also be a shared vector) to the base vector.
