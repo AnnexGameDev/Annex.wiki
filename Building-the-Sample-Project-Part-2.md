@@ -27,10 +27,10 @@ namespace SampleProject.Models
 {
     public class GrassyPlain : IDrawableObject
     {
-        private readonly SurfaceContext _plainTexture;
+        private readonly TextureContex_plainTexture;
 
         public GrassyPlain() {
-            this._plainTexture = new SurfaceContext("plain.png");
+            this._plainTexture = new TextureContex("plain.png");
         }
 
         public void Draw(IDrawableContext context) {
@@ -86,8 +86,8 @@ namespace SampleProject.Scenes.Level1
             SceneManager.Singleton.LoadScene<GameClosing>();
         }
 
-        public override void DrawScene(IDrawableContext surfaceContext) {
-            this._grassyPlain.Draw(surfaceContext);
+        public override void DrawScene(IDrawableContext context) {
+            this._grassyPlain.Draw(context);
         }
     }
 }
