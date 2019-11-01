@@ -120,14 +120,9 @@ Defines a two-dimentional vector that can be shared across objects. Vectors must
 ## OffsetVector
 A type of shared vector which applies an offset (which can also be a shared vector) to the base vector.
 
-> OffsetVector = BaseVector + OffsetVector
+> OffsetVector = BaseVector + Offset
 
 ## ScalingVector
 A type of shared vector which applies a scale (which can also be a shared vector) to the base vector.
 
-> ScalingVector = BaseVector * Scaling
-
-## ScallingOffsetVector
-A type of shared vector which applies a scaling offset to a base vector.
-
-> ScallingOffsetVector = BaseVector + (OffsetVector * ScalingVector)
+> ScalingVector = BaseVector * Scale
