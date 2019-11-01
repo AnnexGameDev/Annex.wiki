@@ -9,12 +9,12 @@ while game.IsOpen:
     graphics.Draw()
 ```
 
-In Annex, the **EventQueue** singleton represents the gameloop as a priority queue. Each level in the priority queue contains a collection of events relating to that priority.
+In Annex, the **EventManager** singleton represents the gameloop as a priority queue. Each level in the priority queue contains a collection of events relating to that priority.
 
 # Priorities
 Each game event is given a priority, which tells Annex at which point in the queue that event should be run.
 
-The event queue cycles through all the priority levels, starting with START and finishing with END, and executes the game events stored at that priority level.
+The queue cycles through all the priority levels, starting with START and finishing with END, and executes the game events stored at that priority level.
 
 ![Event Queue](https://i.imgur.com/LrPPPZa.png)
 
@@ -39,7 +39,7 @@ If you're building Annex yourself, you can even add your own priority types or r
 
 # Intervals
 
-Each game event is given an interval, which tells Annex how often the event should be run. The EventQueue is able to cycle through its events hundreds of times per second, but you usually don't want your game events to run hundreds of times per second.
+Each game event is given an interval, which tells Annex how often the event should be run. The queue is able to cycle through its events hundreds of times per second, but you usually don't want your game events to run hundreds of times per second.
 
 Let's say you want to implement a passive healing system in your game where your player gains 10hp every five seconds. The game event function might look like this.
 
@@ -76,7 +76,7 @@ events.AddEvent(priority, gameEvent, interval, delay);
 ```
 
 ## Control Events
-The return value for game events is a ControlEvent enumeration value. This value tells the EventQueue what to do with the game event when it's done running. 
+The return value for game events is a ControlEvent enumeration value. This value tells the queue what to do with the game event when it's done running. 
 
 ``` CSharp
 public enum ControlEvent
@@ -96,7 +96,7 @@ Adding game events is simple.
 
 ``` CSharp
     ...
-    var events = Singleton.Get<EventQueue>();
+    var events = EventManager.Singleton;
     var priority = PriorityType.LOGIC;
     int interval = 16;
     int delay = 0;
@@ -111,7 +111,7 @@ public ControlEvent GameEvent() {
 but this form of event creation can be quite verbose. While not required, it would be more clean to not use neatly written variables, and use lambdas instead of writing member functions.
 
 ``` CSharp
-var events = Singleton.Get<EventQueue>();
+var events = EventManager.Singleton;
 events.AddEvent(PriorityType.LOGIC, () => { 
     return ControlEvent.NONE;
 }, 16, 0);
