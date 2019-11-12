@@ -59,26 +59,48 @@ using Annex.Scenes.Components;
 
 public class MainMenu : Scene
 {
+    // For mouse events,
+    // e.mouseX/Y is the actual x/y distance from the top left of your window.
+    // e.worldX/Y is the x/y coordinate of where you clicked adjusted to where your game-camera is positioned.
+
     public override void HandleCloseButtonPressed() {
         // When the window's x button is closed.
     }
 
-    public override void HandleKeyboardKeyPressed(KeyboardKey key) {
+    public virtual void HandleMouseButtonPressed(MouseButtonPressedEvent e) {
+    
+    }
+
+    public virtual void HandleMouseButtonReleased(MouseButtonReleasedEvent e) {
+
+    }
+
+    public virtual void HandleKeyboardKeyPressed(KeyboardKeyPressedEvent e) {
+
+    }
         
-    }
-
-    public override void HandleKeyboardKeyReleased(KeyboardKey key) {
+    public virtual void HandleKeyboardKeyReleased(KeyboardKeyReleasedEvent e) {
 
     }
 
-    public override void HandleMouseButtonPressed(MouseButton button, float worldX, float worldY, int mouseX, int mouseY) {
-        // mouseX/Y is the actual x/y distance from the top left of your window.
-        // worldX/Y is the x/y coordinate of where you clicked adjusted to where your game-camera is positioned.
+    public virtual void HandleJoystickMoved(JoystickMovedEvent e) {
+
     }
 
-    public override void HandleMouseButtonReleased(MouseButton button, float worldX, float worldY, int mouseX, int mouseY) {
-        // mouseX/Y is the actual x/y distance from the top left of your window.
-        // worldX/Y is the x/y coordinate of where you clicked adjusted to where your game-camera is positioned.
+    public virtual void HandleJoystickButtonPressed(JoystickButtonPressedEvent e) {
+
+    }
+
+    public virtual void HandleJoystickButtonReleased(JoystickButtonReleasedEvent e) {
+
+    }
+
+    public virtual void HandleJoystickDisconnected(JoystickDisconnectedEvent e) {
+
+    }
+
+    public virtual void HandleJoystickConnected(JoystickConnectedEvent e) {
+
     }
 }
 
