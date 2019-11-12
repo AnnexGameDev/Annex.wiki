@@ -11,12 +11,15 @@ The game window contains an object which is the context to perform graphical ope
 var graphicsContext = window.Context;
 ```
 
-## Utility Functions
+## Hardware Probing
 You can use the graphics context to check the current state of keyboard/mouse keys.
 
 ``` CSharp
 if (graphicsContext.IsKeyDown(KeyboardKey.BackSlash)) { ... }
-if (graphcisContext.IsMouseButtonDown(MouseButton.Left)) { ... }
+if (graphicsContext.IsMouseButtonDown(MouseButton.Left)) { ... }
+if (graphicsContext.IsJoystickConnected(0)) { ... }
+if (graphicsContext.IsJoystickButtonPressed(JoystickButton.A)) { ... }
+float delta = graphicsContext.GetJoystickAxis(0, JoystickAxis.R);
 ```
 
 You can also use the graphics context to retrieve the game camera. We'll talk about camera controls later.
