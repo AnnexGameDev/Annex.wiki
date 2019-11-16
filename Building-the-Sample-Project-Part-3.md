@@ -9,7 +9,7 @@ namespace SampleProject.Models
 {
     public class Player : IDrawableObject
     {
-        public void Draw(IDrawableContext context) {
+        public void Draw(ICanvas canvas) {
 
         }
     }
@@ -32,8 +32,8 @@ namespace SampleProject.Models
             this._sprite = new TextureContext("player.png");
         }
 
-        public void Draw(IDrawableContext context) {
-            context.Draw(this._sprite);
+        public void Draw(ICanvas canvas) {
+            canvas.Draw(this._sprite);
         }
     }
 }
@@ -64,11 +64,11 @@ namespace SampleProject.Scenes.Level1
             SceneManager.Singleton.LoadScene<GameClosing>();
         }
 
-        public override void DrawScene(IDrawableContext surfaceContext) {
-            this._grassyPlain.Draw(surfaceContext);
+        public override void Draw(ICanvas canvas) {
+            this._grassyPlain.Draw(canvas);
             // It's important that the player gets drawn /after/ the plain does.
             // Otherwise, the plain would be drawn over the player.
-            this._player.Draw(surfaceContext);
+            this._player.Draw(canvas);
         }
     }
 }
@@ -93,8 +93,8 @@ namespace SampleProject.Models
             };
         }
 
-        public void Draw(IDrawableContext context) {
-            context.Draw(this._sprite);
+        public void Draw(ICanvas canvas) {
+            canvas.Draw(this._sprite);
         }
     }
 }
@@ -125,9 +125,9 @@ namespace SampleProject.Models
             this._hoverText = new TextContext("Player name", "Augusta.ttf");
         }
 
-        public void Draw(IDrawableContext context) {
-            context.Draw(this._sprite);
-            context.Draw(this._hoverText);
+        public void Draw(ICanvas canvas) {
+            canvas.Draw(this._sprite);
+            canvas.Draw(this._hoverText);
         }
     }
 }
@@ -161,9 +161,9 @@ namespace SampleProject.Models
             };
         }
 
-        public void Draw(IDrawableContext context) {
-            context.Draw(this._sprite);
-            context.Draw(this._hoverText);
+        public void Draw(ICanvas canvas) {
+            canvas.Draw(this._sprite);
+            canvas.Draw(this._hoverText);
         }
     }
 }
@@ -200,9 +200,9 @@ namespace SampleProject.Models
             };
         }
 
-        public void Draw(IDrawableContext context) {
-            context.Draw(this._sprite);
-            context.Draw(this._hoverText);
+        public void Draw(ICanvas canvas) {
+            canvas.Draw(this._sprite);
+            canvas.Draw(this._hoverText);
         }
     }
 }
