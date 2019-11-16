@@ -10,7 +10,7 @@ namespace SampleProject.Models
 {
     public class GrassyPlain : IDrawableObject
     {
-        public void Draw(IDrawableContext context) {
+        public void Draw(ICanvas canvas) {
 
         }
     }
@@ -33,8 +33,8 @@ namespace SampleProject.Models
             this._plainTexture = new TextureContex("plain.png");
         }
 
-        public void Draw(IDrawableContext context) {
-            context.Draw(this._plainTexture);
+        public void Draw(ICanvas canvas) {
+            canvas.Draw(this._plainTexture);
         }
     }
 }
@@ -86,8 +86,8 @@ namespace SampleProject.Scenes.Level1
             SceneManager.Singleton.LoadScene<GameClosing>();
         }
 
-        public override void DrawScene(IDrawableContext context) {
-            this._grassyPlain.Draw(context);
+        public override void Draw(ICanvas canvas) {
+            this._grassyPlain.Draw(canvas);
         }
     }
 }
