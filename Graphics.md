@@ -5,53 +5,37 @@ Before talking about game graphics, it's important to understand its containing 
 var window = GameWindow.Singleton;
 ```
 
-The game window contains an object which is the context to perform graphical operations (graphics context). 
+The game window contains an object which is the context to perform graphical operations (canvas). 
 
 ``` CSharp
-var graphicsContext = window.Context;
-```
-
-## Hardware Probing
-You can use the graphics context to check the current state of keyboard/mouse keys.
-
-``` CSharp
-if (graphicsContext.IsKeyDown(KeyboardKey.BackSlash)) { ... }
-if (graphicsContext.IsMouseButtonDown(MouseButton.Left)) { ... }
-if (graphicsContext.IsJoystickConnected(0)) { ... }
-if (graphicsContext.IsJoystickButtonPressed(JoystickButton.A)) { ... }
-float delta = graphicsContext.GetJoystickAxis(0, JoystickAxis.R);
-```
-
-You can also use the graphics context to retrieve the game camera. We'll talk about camera controls later.
-
-``` CSharp
-var camera = graphicsContext.GetCamera();
+var canvas = window.Canvas;
 ```
 
 # Rendering Process
-Rendering any text or images is done through the Draw function, which is a part of the graphics context.
+Rendering any text or images is done through the Draw function, which is a part of the canvas.
 Its parameters are a _TextContext_ or _TextureContext_. Both of which are intermediate objects that contain information about **what** needs to be rendered, and **how**.
 
 ``` CSharp
-context.Draw(ctx);
+canvas.Draw(ctx);
 ```
 
-But you shouldn't call this function just _anywhere_ in your code. There's a certain process behind rendering a frame of your game, and if you don't call Draw() at the right moment, it won't appear at all. For now, just be aware that it exists.
+But you shouldn't call this function just _anywhere_ in your code. There's a certain process behind rendering a frame of your game, and if you don't call Draw() at the right moment, it won't appear at all.
 
 ## Render Order
-There is an event that gets generated in the Graphics priority which sets up the graphical context for rendering, and then passes the context to the current scene. The scene then calls its own DrawScene() function, and then renders its own UI. The DrawScene() function is the place where you should make all your Draw() calls.
+
+There is a game event that gets generated in the Graphics priority which lets you know when its safe to start drawing. The game event take care of the necessary preparations, and then calls the Draw function in the current scene when it's ready. All of your draw calls should stem from the Draw function in the scene.
 
 ``` CSharp
 public class Foo : Scene
 {
-    public override void DrawScene(IDrawableContext context) {
-        // context.Draw(ctx);
+    public override void Draw(ICanvas canvas) {
+        // canvas.Draw(ctx);
     }
 }
 ```
 
 # Text / Texture Contexts
-As mentioned before, a text or texture context is an intermediate object that describe what needs to be rendered, and how. Think of it like an order form that you fill out and pass to specify what you want to draw. 
+As mentioned before, a text or texture context is an intermediate object that describes what needs to be rendered, and how.
 
 ## Text Context
 A text context specifies text that needs to be drawn to the screen. Not all these properties need to be specified, but you will find yourself using a few of them fairly often. Keep in mind that font files should be stored in the appropriate Resources/Fonts/ folder as .ttf files.
@@ -122,8 +106,8 @@ public class Player : IDrawableObject
         this._textureContext = new TextureContext("Player.png");
     }
 
-    public void Draw(IDrawableContext context) {
-        context.Draw(this._textureContext);
+    public void Draw(ICanvas canvas) {
+        canvas.Draw(this._textureContext);
     }
 }
 
@@ -131,18 +115,17 @@ public class ExampleScene : Scene
 {
     private Player _player = new Player();
 
-    public override void DrawScene(IDrawableContext context) {
-        this._player.Draw(context);
+    public override void DrawScene(ICanvas canvas) {
+        this._player.Draw(canvas);
     }
 }
 ```
 
 # Camera
-
-As mentioned before, you can retrieve the camera from the graphics context.
+The camera is a data structure belonging to the canvas that is responsible for specifying the current view of the content in your scene. It specifies what area of the scene you're in (position), and how much of the region to show (size). You can retrieve the camera through the canvas.
 
 ``` CSharp
-var camera = GameWindow.Singleton.Context.GetCamera();
+var camera = GameWindow.Singleton.Canvas.GetCamera();
 ```
 
 The camera object supports various manipulations.
@@ -162,4 +145,15 @@ camera.Follow(vector);
 // (currentZoom = currentZoom +- delta)
 camera.ZoomIn(0.1f);
 camera.ZoomOut(0.1f);
+```
+
+## Hardware Probing
+You can use the canvas to check the current state of IO devices like the mouse, keyboard, or controllers.
+
+``` CSharp
+if (canvas.IsKeyDown(KeyboardKey.BackSlash)) { ... }
+if (canvas.IsMouseButtonDown(MouseButton.Left)) { ... }
+if (canvas.IsJoystickConnected(0)) { ... }
+if (canvas.IsJoystickButtonPressed(JoystickButton.A)) { ... }
+float delta = canvas.GetJoystickAxis(0, JoystickAxis.R);
 ```
