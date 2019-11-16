@@ -30,7 +30,7 @@ string id = "background music";
 audio.PlayBufferedAudio("music.flac", id, loop, volume);
 
 // you can use id to stop all audio with that id
-audio.StopById(id);
+audio.StopAllAudio(id);
 ```
 
 # Buffered vs NonBuffered
