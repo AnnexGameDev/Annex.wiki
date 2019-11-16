@@ -51,7 +51,7 @@ public class Player : IDrawableObject
     private readonly TextureContext _sprite;
 
     // Put the player at 0,0
-    public Vector Position = new Vector(0, 0);
+    public Vector Position = Vector.Create();
 
     public Player() {
         this._sprite = new TextureContext("sprite.png") {
@@ -60,14 +60,14 @@ public class Player : IDrawableObject
         };
     }
 
-    public void Draw(IDrawableContext context) {
+    public void Draw(ICanvas canvas) {
         // Without shared vectors, we need to manually update the position of the 
         // player each time we render the sprite. Otherwise, the sprite
         // will not appear to move.
         // Since Annex uses shared vectors, the line below can be removed.
         this._sprite.Position = this.Position;
 
-        context.Draw(this._sprite);
+        canvas.Draw(this._sprite);
     }
 }
 ```
@@ -89,7 +89,7 @@ public class Player : IDrawableObject
     private readonly TextContext _hoverName;
 
     public Player() {
-        this.Position = Vector.Create(0, 0);
+        this.Position = Vector.Create();
         this.PlayerName = new String("Alex");
         this.PlayerNameFont = new String("Open Sans.ttf");
 
@@ -102,8 +102,8 @@ public class Player : IDrawableObject
 
     // Since the PlayerName field is a shared string, the game will always render whatever
     // the player name is, even if its value has been changed at any RenderPosition.
-    public void Draw(IDrawableContext context) {
-        context.Draw(this._hoverName);
+    public void Draw(ICanvas canvas) {
+        canvas.Draw(this._hoverName);
     }
 }
 ```
