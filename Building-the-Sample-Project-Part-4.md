@@ -33,9 +33,9 @@ namespace SampleProject.Models
             };
         }
 
-        public void Draw(IDrawableContext context) {
-            context.Draw(this._sprite);
-            context.Draw(this._hoverText);
+        public void Draw(ICanvas canvas) {
+            canvas.Draw(this._sprite);
+            canvas.Draw(this._hoverText);
         }
     }
 }
@@ -77,9 +77,9 @@ namespace SampleProject.Models
             };
         }
 
-        public void Draw(IDrawableContext context) {
-            context.Draw(this._sprite);
-            context.Draw(this._hoverText);
+        public void Draw(ICanvas canvas) {
+            canvas.Draw(this._sprite);
+            canvas.Draw(this._hoverText);
         }
     }
 }
@@ -89,7 +89,7 @@ namespace SampleProject.Models
 For fun, let's have the camera follow the player around. Add this snippet to the Level1 scene constructor.
 
 ``` CSharp
-var camera = GameWindow.Singleton.Context.GetCamera();
+var camera = GameWindow.Singleton.Canvas.GetCamera();
 camera.Follow(this._player.Position);
 ```
 
@@ -122,7 +122,7 @@ public override void HandleKeyboardKeyPressed(KeyboardKey key) {
 This will work, but try it out for yourself and see why it's not good. Computer keyboards have a delay mechanism in place so that your keypresses aren't spammed. It's why when you open up Notepad and hold the F key, it only writes one single character in the first second. It's followed by a small delay before spamming the rest of the F's. If you try and run the program using this event handling method for player movement, you'll see that same behavior if you hold any of the arrow keys. The player will jump for a brief moment, pause, and then keep moving. If this works for you, fine. But there's a much better approach we can take.
 
 ## Approach 2: Probing
-What we'll do is add a game event to constantly probe the game window context to see if a particular key is down. If it's down, we'll modify the player position. Since this event is a part of the scene, if we switch scenes, the event won't be run.
+What we'll do is add a game event to constantly probe the canvas to see if a particular key is down. If it's down, we'll modify the player position. Since this event is a part of the scene, if we switch scenes, the event won't be run.
 
 ```CSharp
 public class Level1 : Scene
@@ -134,26 +134,26 @@ public class Level1 : Scene
         this._grassyPlain = new GrassyPlain();
         this._player = new Player();
 
-        var camera = GameWindow.Singleton.Context.GetCamera();
+        var camera = GameWindow.Singleton.Canvas.GetCamera();
         camera.Follow(this._player.Position);
 
         this.Events.AddEvent(PriorityType.INPUT, HandlePlayerInput, 10);
     }
 
     private ControlEvent HandlePlayerInput() {
-        var ctx = GameWindow.Singleton.Context;
+        var canvas = GameWindow.Singleton.Canvas;
 
         float speed = 1;
-        if (ctx.IsKeyDown(KeyboardKey.Up)) {
+        if (canvas.IsKeyDown(KeyboardKey.Up)) {
             this._player.Position.Y -= speed;
         }
-        if (ctx.IsKeyDown(KeyboardKey.Down)) {
+        if (canvas.IsKeyDown(KeyboardKey.Down)) {
             this._player.Position.Y += speed;
         }
-        if (ctx.IsKeyDown(KeyboardKey.Left)) {
+        if (canvas.IsKeyDown(KeyboardKey.Left)) {
             this._player.Position.X -= speed;
         }
-        if (ctx.IsKeyDown(KeyboardKey.Right)) {
+        if (canvas.IsKeyDown(KeyboardKey.Right)) {
             this._player.Position.X += speed;
         }
 
@@ -191,7 +191,7 @@ namespace SampleProject.Models
             
             this._sprite = new TextureContext("player.png") {
                 SourceTextureRect = new IntRect(0, 0, 96, 96),
-                RenderPosition = new OffsetVector(this.Position, new Vector(-48, -90))
+                RenderPosition = new OffsetVector(this.Position, Vector.Create(-48, -90))
             };
             this._hoverText = new TextContext(this.Name, "Augusta.ttf") {
                 RenderPosition = this.Position,
@@ -202,9 +202,9 @@ namespace SampleProject.Models
             };
         }
 
-        public void Draw(IDrawableContext context) {
-            context.Draw(this._sprite);
-            context.Draw(this._hoverText);
+        public void Draw(ICanvas canvas) {
+            canvas.Draw(this._sprite);
+            canvas.Draw(this._hoverText);
         }
     }
 }
@@ -239,10 +239,10 @@ namespace SampleProject.Models
             
             this._sprite = new TextureContext("player.png") {
                 SourceTextureRect = new IntRect(0, 0, 96, 96),
-                RenderPosition = new OffsetVector(this.Position, new Vector(-48, -90))
+                RenderPosition = new OffsetVector(this.Position, Vector.Create(-48, -90))
             };
             this._hoverText = new TextContext(this.Name, "Augusta.ttf") {
-                RenderPosition = new OffsetVector(this.Position, new Vector(-48, -100)),
+                RenderPosition = new OffsetVector(this.Position, Vector.Create(-48, -100)),
                 FontColor = RGBA.White,
                 BorderColor = RGBA.Black,
                 BorderThickness = 3,
@@ -250,9 +250,9 @@ namespace SampleProject.Models
             };
         }
 
-        public void Draw(IDrawableContext context) {
-            context.Draw(this._sprite);
-            context.Draw(this._hoverText);
+        public void Draw(ICanvas canvas) {
+            canvas.Draw(this._sprite);
+            canvas.Draw(this._hoverText);
         }
     }
 }
@@ -283,14 +283,14 @@ namespace SampleProject.Models
 
         public Player() {
             this.Position = Vector.Create();
-            this.Name = "Laurie";
+            this.Name = "Player Name";
             
             this._sprite = new TextureContext("player.png") {
                 SourceTextureRect = new IntRect(0, 0, 96, 96),
-                RenderPosition = new OffsetVector(this.Position, new Vector(-48, -90))
+                RenderPosition = new OffsetVector(this.Position, Vector.Create(-48, -90))
             };
             this._hoverText = new TextContext(this.Name, "Augusta.ttf") {
-                RenderPosition = new OffsetVector(this.Position, new Vector(-48, -100)),
+                RenderPosition = new OffsetVector(this.Position, Vector.Create(-48, -100)),
                 Alignment = new TextAlignment() {
                     HorizontalAlignment = HorizontalAlignment.Center,
                     Size = new Vector(96, 0)
@@ -302,9 +302,9 @@ namespace SampleProject.Models
             };
         }
 
-        public void Draw(IDrawableContext context) {
-            context.Draw(this._sprite);
-            context.Draw(this._hoverText);
+        public void Draw(ICanvas canvas) {
+            canvas.Draw(this._sprite);
+            canvas.Draw(this._hoverText);
         }
     }
 }
