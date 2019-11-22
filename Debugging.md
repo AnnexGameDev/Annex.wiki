@@ -37,6 +37,11 @@ float Divide(float numerator, float denominator) {
 # Overlay
 You can gain access to a game-overlay, similar to a CLI, which you can use to display information, or execute commands. You can toggle this overlay for your current scene by calling its corresponding function.
 
+
+***
+**PLEASE NOTE THAT DUE TO THE LACK OF DEFAULT FONTS IN ANNEX, YOU CURRENTLY NEED A FONT FILE CALLED `default.ttf` IN ORDER FOR THE OVERLAY TO WORK**
+***
+
 ```CSharp
 Debug.ToggleDebugOverlay();
 ```
