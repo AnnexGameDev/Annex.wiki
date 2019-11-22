@@ -13,3 +13,4 @@
 4. [Graphics](https://github.com/MatthewChrobak/Annex/wiki/Graphics)
 5. [Scenes](https://github.com/MatthewChrobak/Annex/wiki/Scenes)
 6. [Singleton](https://github.com/MatthewChrobak/Annex/wiki/Singleton)
+7. [Debugging](https://github.com/MatthewChrobak/Annex/wiki/Debugging)
