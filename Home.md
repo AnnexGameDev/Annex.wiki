@@ -1,3 +1,1 @@
-Annex is a game development framework whose goal is to minimize boilerplate code. The types of games that Annex targets are 2D singleplayer or multiplayer games.
-
-This wiki serves as an entry point into learning about Annex as an external library for game development. It goes through need-to-know concepts and functionality that you should be aware of when using Annex. If you're interested in the internals of Annex, the source code is available for you to read through.
+ 
